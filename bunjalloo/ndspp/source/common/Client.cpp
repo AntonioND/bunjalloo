@@ -281,6 +281,13 @@ int Client::sslEnable(void)
 
   mbedtls_ssl_set_bio(&ssl, &server_fd, mbedtls_net_send, mbedtls_net_recv, NULL);
 
+  ret = mbedtls_net_set_nonblock(&server_fd);
+  if (ret != 0)
+  {
+    mbedtls_print_error(ret);
+    return -1;
+  }
+
   debug("Doing SSL/TLS handshake");
 
   while (1)
